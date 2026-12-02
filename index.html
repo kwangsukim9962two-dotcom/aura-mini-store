@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA STORE - 미니 라이프스타일 편집숍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; background-color: #FAF9F6; color: #18181B; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#D97757] selection:text-white">
+
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-50 bg-[#FAF9F6]/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold tracking-tight text-[#18181B] flex items-center gap-2">
+                <span class="inline-block w-3 h-3 rounded-full bg-[#D97757]"></span>
+                AURA STORE
+            </a>
+            <div class="flex items-center gap-4">
+                <button id="cart-btn" class="relative bg-stone-100 hover:bg-stone-200 text-[#18181B] px-4 py-2.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#D97757]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    장바구니 <span id="cart-count" class="bg-[#D97757] text-white text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="max-w-6xl mx-auto px-6 py-12 flex-grow w-full">
+        <!-- 브랜드 소개 히어로 섹션 -->
+        <section class="mb-16 text-center max-w-2xl mx-auto">
+            <span class="text-xs uppercase tracking-widest text-[#D97757] font-semibold mb-3 block">Lifestyle Curation</span>
+            <h1 class="text-4xl font-extrabold tracking-tight mb-4 text-[#18181B]">일상을 채우는 감각적인 오브제</h1>
+            <p class="text-stone-600 text-base leading-relaxed">엄선된 디자인과 실용성을 갖춘 프리미엄 라이프스타일 아이템을 만나보세요.</p>
+        </section>
+
+        <!-- 상품 진열 그리드 -->
+        <section class="mb-20">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold tracking-tight">CURATED ITEMS</h2>
+                <span class="text-xs text-stone-500 font-medium">총 4개의 프리미엄 제품</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 상품 1 -->
+                <div class="group bg-white rounded-2xl border border-stone-200/60 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative bg-stone-100 rounded-xl aspect-square mb-4 overflow-hidden flex items-center justify-center">
+                            <span class="absolute top-3 left-3 bg-[#D97757] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">BEST</span>
+                            <div class="text-stone-400 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 group-text-hover text-[#18181B]">미니멀 데스크 램프</h3>
+                        <p class="text-stone-500 text-xs mb-3">따뜻한 색온도로 완성하는 감성 워크스페이스</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-extrabold text-[#18181B]">₩89,000</span>
+                        </div>
+                        <button onclick="addToCart('미니멀 데스크 램프')" class="w-full bg-[#18181B] hover:bg-[#D97757] text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>장바구니 담기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상품 2 -->
+                <div class="group bg-white rounded-2xl border border-stone-200/60 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative bg-stone-100 rounded-xl aspect-square mb-4 overflow-hidden flex items-center justify-center">
+                            <span class="absolute top-3 left-3 bg-stone-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">NEW</span>
+                            <div class="text-stone-400 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 text-[#18181B]">아로마 세라믹 디퓨저</h3>
+                        <p class="text-stone-500 text-xs mb-3">공간에 은은함을 더하는 자연의 향기</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-extrabold text-[#18181B]">₩45,000</span>
+                        </div>
+                        <button onclick="addToCart('아로마 세라믹 디퓨저')" class="w-full bg-[#18181B] hover:bg-[#D97757] text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>장바구니 담기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상품 3 -->
+                <div class="group bg-white rounded-2xl border border-stone-200/60 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative bg-stone-100 rounded-xl aspect-square mb-4 overflow-hidden flex items-center justify-center">
+                            <span class="absolute top-3 left-3 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SALE</span>
+                            <div class="text-stone-400 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 text-[#18181B]">노이즈캔슬링 무선 헤드폰</h3>
+                        <p class="text-stone-500 text-xs mb-3">오롯이 나만의 사운드에 집중하는 시간</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-extrabold text-[#18181B]">₩249,000</span>
+                        </div>
+                        <button onclick="addToCart('노이즈캔슬링 무선 헤드폰')" class="w-full bg-[#18181B] hover:bg-[#D97757] text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>장바구니 담기</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 상품 4 -->
+                <div class="group bg-white rounded-2xl border border-stone-200/60 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative bg-stone-100 rounded-xl aspect-square mb-4 overflow-hidden flex items-center justify-center">
+                            <span class="absolute top-3 left-3 bg-stone-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">LIMITED</span>
+                            <div class="text-stone-400 group-hover:scale-105 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg mb-1 text-[#18181B]">천연 가죽 노트북 파우치</h3>
+                        <p class="text-stone-500 text-xs mb-3">시간이 지날수록 멋을 더하는 베지터블 레더</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-extrabold text-[#18181B]">₩68,000</span>
+                        </div>
+                        <button onclick="addToCart('천연 가죽 노트북 파우치')" class="w-full bg-[#18181B] hover:bg-[#D97757] text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                            <span>장바구니 담기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 스마트 주문·배송 프로세스 섹션 -->
+        <section class="bg-white rounded-2xl border border-stone-200/60 p-8 shadow-sm mb-12">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="text-xs uppercase tracking-widest text-[#D97757] font-semibold mb-2 block">Smart Logistics</span>
+                <h2 class="text-2xl font-bold tracking-tight text-[#18181B]">주문 및 배송 프로세스</h2>
+                <p class="text-stone-500 text-sm mt-1">스마트 물류 시스템을 통해 빠르고 안전하게 배송됩니다.</p>
+            </div>
+            <div class="overflow-x-auto flex justify-center py-4">
+                <img src="order-flow.svg" alt="주문 및 배송 프로세스" class="max-w-full h-auto">
+            </div>
+        </section>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="bg-stone-100 border-t border-stone-200/80 py-8">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+            <div>&copy; 2026 AURA STORE. All rights reserved.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-[#18181B]">이용약관</a>
+                <a href="#" class="hover:text-[#18181B]">개인정보처리방침</a>
+                <a href="#" class="hover:text-[#18181B]">고객센터</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast 알림 -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-[#18181B] text-white px-5 py-3 rounded-xl shadow-lg transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 z-50">
+        <span class="w-2 h-2 rounded-full bg-[#D97757]"></span>
+        <span id="toast-message" class="text-sm font-medium">장바구니에 담겼습니다.</span>
+    </div>
+
+    <!-- 장바구니 인터랙션 JS -->
+    <script>
+        let cartCount = 0;
+        function addToCart(productName) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = `'${productName}'이(가) 장바구니에 담겼습니다.`;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
